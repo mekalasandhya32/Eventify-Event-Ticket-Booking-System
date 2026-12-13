@@ -1,0 +1,1504 @@
+FFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFF.FFFFEEEE.EEF.........FFFFFFFFFFFFFFF [ 75%]
+F.F.FFFFFFFF.FFFFFFFFF.                                                  [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of TestCancelBooking.test_owner_can_cancel_and_seats_are_returned _
+
+self = <bookings.tests.test_booking_api.TestCancelBooking object at 0x0000028337D7EED0>
+user_client = <rest_framework.test.APIClient object at 0x00000283391A8410>
+event = <Event: EVT-1 - Event 1>
+
+    @pytest.fixture
+    def booking(self, user_client, event):
+>       return Booking.objects.get(pk=user_client.post(book_url(event), {"tickets": 4}, format="json").data["booking"]["id"])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+bookings\tests\test_booking_api.py:101: AttributeError
+----------------------------- Captured log setup ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+______ ERROR at setup of TestCancelBooking.test_other_user_cannot_cancel ______
+
+self = <bookings.tests.test_booking_api.TestCancelBooking object at 0x0000028337D7F170>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FCA090>
+event = <Event: EVT-1 - Event 1>
+
+    @pytest.fixture
+    def booking(self, user_client, event):
+>       return Booking.objects.get(pk=user_client.post(book_url(event), {"tickets": 4}, format="json").data["booking"]["id"])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+bookings\tests\test_booking_api.py:101: AttributeError
+----------------------------- Captured log setup ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+________ ERROR at setup of TestCancelBooking.test_cannot_cancel_twice _________
+
+self = <bookings.tests.test_booking_api.TestCancelBooking object at 0x0000028337D7F410>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FCB050>
+event = <Event: EVT-1 - Event 1>
+
+    @pytest.fixture
+    def booking(self, user_client, event):
+>       return Booking.objects.get(pk=user_client.post(book_url(event), {"tickets": 4}, format="json").data["booking"]["id"])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+bookings\tests\test_booking_api.py:101: AttributeError
+----------------------------- Captured log setup ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ ERROR at setup of TestCancelBooking.test_cannot_cancel_after_event_started __
+
+self = <bookings.tests.test_booking_api.TestCancelBooking object at 0x0000028337D7F530>
+user_client = <rest_framework.test.APIClient object at 0x00000283391DE720>
+event = <Event: EVT-1 - Event 1>
+
+    @pytest.fixture
+    def booking(self, user_client, event):
+>       return Booking.objects.get(pk=user_client.post(book_url(event), {"tickets": 4}, format="json").data["booking"]["id"])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+bookings\tests\test_booking_api.py:101: AttributeError
+----------------------------- Captured log setup ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+______ ERROR at setup of TestCancelBooking.test_requires_authentication _______
+
+self = <bookings.tests.test_booking_api.TestCancelBooking object at 0x0000028337D7EE70>
+user_client = <rest_framework.test.APIClient object at 0x0000028339038320>
+event = <Event: EVT-1 - Event 1>
+
+    @pytest.fixture
+    def booking(self, user_client, event):
+>       return Booking.objects.get(pk=user_client.post(book_url(event), {"tickets": 4}, format="json").data["booking"]["id"])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+bookings\tests\test_booking_api.py:101: AttributeError
+----------------------------- Captured log setup ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ ERROR at setup of TestCancelBooking.test_cancelled_booking_is_no_longer_cancellable_in_listing _
+
+self = <bookings.tests.test_booking_api.TestCancelBooking object at 0x0000028337D7E840>
+user_client = <rest_framework.test.APIClient object at 0x00000283391A98B0>
+event = <Event: EVT-1 - Event 1>
+
+    @pytest.fixture
+    def booking(self, user_client, event):
+>       return Booking.objects.get(pk=user_client.post(book_url(event), {"tickets": 4}, format="json").data["booking"]["id"])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+bookings\tests\test_booking_api.py:101: AttributeError
+----------------------------- Captured log setup ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+================================== FAILURES ===================================
+______________ TestRegister.test_creates_user_and_hides_password ______________
+
+self = <accounts.tests.test_auth.TestRegister object at 0x0000028337D3A120>
+api_client = <rest_framework.test.APIClient object at 0x0000028338FF2CF0>
+
+    def test_creates_user_and_hides_password(self, api_client):
+        res = api_client.post(REGISTER, payload(), format="json")
+>       assert res.status_code == 201
+E       assert 404 == 201
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:20: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/register
+____________________ TestRegister.test_password_is_hashed _____________________
+
+self = <accounts.tests.test_auth.TestRegister object at 0x0000028337D3A360>
+api_client = <rest_framework.test.APIClient object at 0x0000028338F67DA0>
+
+    def test_password_is_hashed(self, api_client):
+        api_client.post(REGISTER, payload(), format="json")
+>       stored = User.objects.get(email="sandhya@example.com")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+accounts\tests\test_auth.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\91801\Desktop\event-ticket-booking\backend\venv\Lib\site-packages\django\db\models\manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <QuerySet []>, args = (), kwargs = {'email': 'sandhya@example.com'}
+
+    def get(self, *args, **kwargs):
+        """
+        Perform the query and return a single object matching the given
+        keyword arguments.
+        """
+        if self.query.combinator and (args or kwargs):
+            raise NotSupportedError(
+                "Calling QuerySet.get(...) with filters after %s() is not "
+                "supported." % self.query.combinator
+            )
+        clone = self._chain() if self.query.combinator else self.filter(*args, **kwargs)
+        if self.query.can_filter() and not self.query.distinct_fields:
+            clone = clone.order_by()
+        limit = None
+        if (
+            not clone.query.select_for_update
+            or connections[clone.db].features.supports_select_for_update_with_limit
+        ):
+            limit = MAX_GET_RESULTS
+            clone.query.set_limits(high=limit)
+        num = len(clone)
+        if num == 1:
+            return clone._result_cache[0]
+        if not num:
+>           raise self.model.DoesNotExist(
+                "%s matching query does not exist." % self.model._meta.object_name
+            )
+E           accounts.models.User.DoesNotExist: User matching query does not exist.
+
+C:\Users\91801\Desktop\event-ticket-booking\backend\venv\Lib\site-packages\django\db\models\query.py:635: DoesNotExist
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/register
+________ TestRegister.test_duplicate_email_rejected_case_insensitively ________
+
+self = <accounts.tests.test_auth.TestRegister object at 0x0000028337D3A5D0>
+api_client = <rest_framework.test.APIClient object at 0x0000028338F675C0>
+
+    def test_duplicate_email_rejected_case_insensitively(self, api_client):
+        api_client.post(REGISTER, payload(), format="json")
+        res = api_client.post(REGISTER, payload(email="SANDHYA@example.com"), format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/register
+WARNING  django.request:log.py:293 Not Found: /api/auth/register
+__________________ TestRegister.test_short_password_rejected __________________
+
+self = <accounts.tests.test_auth.TestRegister object at 0x0000028337D3A840>
+api_client = <rest_framework.test.APIClient object at 0x0000028338FA83E0>
+
+    def test_short_password_rejected(self, api_client):
+        res = api_client.post(REGISTER, payload(password="short"), format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:39: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/register
+__________________ TestRegister.test_invalid_email_rejected ___________________
+
+self = <accounts.tests.test_auth.TestRegister object at 0x0000028337D3A780>
+api_client = <rest_framework.test.APIClient object at 0x0000028338FAB8F0>
+
+    def test_invalid_email_rejected(self, api_client):
+>       assert api_client.post(REGISTER, payload(email="nope"), format="json").status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/auth/register', {'name': 'Sandhya', 'email': 'nope', 'password': 'Str0ngPass!'}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x0000028338FAB8F0>.post
+E        +      and   {'name': 'Sandhya', 'email': 'nope', 'password': 'Str0ngPass!'} = payload(email='nope')
+
+accounts\tests\test_auth.py:42: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/register
+_______________ TestRegister.test_cannot_self_assign_admin_role _______________
+
+self = <accounts.tests.test_auth.TestRegister object at 0x0000028337D3A480>
+api_client = <rest_framework.test.APIClient object at 0x0000028338F93EF0>
+
+    def test_cannot_self_assign_admin_role(self, api_client):
+        api_client.post(REGISTER, payload(role="admin"), format="json")
+>       assert User.objects.get(email="sandhya@example.com").role == "user"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+accounts\tests\test_auth.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\91801\Desktop\event-ticket-booking\backend\venv\Lib\site-packages\django\db\models\manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <QuerySet []>, args = (), kwargs = {'email': 'sandhya@example.com'}
+
+    def get(self, *args, **kwargs):
+        """
+        Perform the query and return a single object matching the given
+        keyword arguments.
+        """
+        if self.query.combinator and (args or kwargs):
+            raise NotSupportedError(
+                "Calling QuerySet.get(...) with filters after %s() is not "
+                "supported." % self.query.combinator
+            )
+        clone = self._chain() if self.query.combinator else self.filter(*args, **kwargs)
+        if self.query.can_filter() and not self.query.distinct_fields:
+            clone = clone.order_by()
+        limit = None
+        if (
+            not clone.query.select_for_update
+            or connections[clone.db].features.supports_select_for_update_with_limit
+        ):
+            limit = MAX_GET_RESULTS
+            clone.query.set_limits(high=limit)
+        num = len(clone)
+        if num == 1:
+            return clone._result_cache[0]
+        if not num:
+>           raise self.model.DoesNotExist(
+                "%s matching query does not exist." % self.model._meta.object_name
+            )
+E           accounts.models.User.DoesNotExist: User matching query does not exist.
+
+C:\Users\91801\Desktop\event-ticket-booking\backend\venv\Lib\site-packages\django\db\models\query.py:635: DoesNotExist
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/register
+_______________ TestLogin.test_valid_credentials_return_tokens ________________
+
+self = <accounts.tests.test_auth.TestLogin object at 0x0000028337D3A030>
+api_client = <rest_framework.test.APIClient object at 0x0000028338F93110>
+user = <User: user@example.com>
+
+    def test_valid_credentials_return_tokens(self, api_client, user):
+        res = api_client.post(LOGIN, {"email": "user@example.com", "password": "Passw0rd!"}, format="json")
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:52: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/login
+____________________ TestLogin.test_wrong_password_is_401 _____________________
+
+self = <accounts.tests.test_auth.TestLogin object at 0x0000028337D3AB10>
+api_client = <rest_framework.test.APIClient object at 0x000002833908FB30>
+user = <User: user@example.com>
+
+    def test_wrong_password_is_401(self, api_client, user):
+        res = api_client.post(LOGIN, {"email": "user@example.com", "password": "wrong"}, format="json")
+>       assert res.status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:58: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/login
+_____________________ TestLogin.test_unknown_user_is_401 ______________________
+
+self = <accounts.tests.test_auth.TestLogin object at 0x0000028337D3AD80>
+api_client = <rest_framework.test.APIClient object at 0x0000028338F937A0>
+
+    def test_unknown_user_is_401(self, api_client):
+        res = api_client.post(LOGIN, {"email": "ghost@example.com", "password": "x"}, format="json")
+>       assert res.status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:62: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/login
+__________ TestLogin.test_token_grants_access_to_protected_endpoint ___________
+
+self = <accounts.tests.test_auth.TestLogin object at 0x0000028337D3AFC0>
+api_client = <rest_framework.test.APIClient object at 0x0000028338F90650>
+user = <User: user@example.com>
+
+    def test_token_grants_access_to_protected_endpoint(self, api_client, user):
+>       token = api_client.post(LOGIN, {"email": "user@example.com", "password": "Passw0rd!"}, format="json").data["access"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+accounts\tests\test_auth.py:65: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/login
+___________________ TestLogin.test_me_returns_current_user ____________________
+
+self = <accounts.tests.test_auth.TestLogin object at 0x0000028337D3B230>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FA88F0>
+
+    def test_me_returns_current_user(self, user_client):
+>       assert user_client.get("/api/auth/me").data["email"] == "user@example.com"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+accounts\tests\test_auth.py:70: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/me
+________________________ TestProfile.test_update_name _________________________
+
+self = <accounts.tests.test_auth.TestProfile object at 0x0000028337D3B4D0>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FAB140>
+user = <User: user@example.com>
+
+    def test_update_name(self, user_client, user):
+        res = user_client.patch(self.ME, {"name": "New Name"}, format="json")
+>       assert res.status_code == 200 and res.data["name"] == "New Name"
+E       assert (404 == 200)
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:79: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/me
+____________________ TestProfile.test_blank_name_rejected _____________________
+
+self = <accounts.tests.test_auth.TestProfile object at 0x0000028337D3B770>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F64860>
+
+    def test_blank_name_rejected(self, user_client):
+>       assert user_client.patch(self.ME, {"name": "  "}, format="json").status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = patch('/api/auth/me', {'name': '  '}, format='json')
+E        +      where patch = <rest_framework.test.APIClient object at 0x0000028338F64860>.patch
+E        +      and   '/api/auth/me' = <accounts.tests.test_auth.TestProfile object at 0x0000028337D3B770>.ME
+
+accounts\tests\test_auth.py:84: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/me
+___________________ TestProfile.test_profile_requires_auth ____________________
+
+self = <accounts.tests.test_auth.TestProfile object at 0x0000028337D3B920>
+api_client = <rest_framework.test.APIClient object at 0x000002833913A1E0>
+
+    def test_profile_requires_auth(self, api_client):
+>       assert api_client.patch(self.ME, {"name": "X"}, format="json").status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = patch('/api/auth/me', {'name': 'X'}, format='json')
+E        +      where patch = <rest_framework.test.APIClient object at 0x000002833913A1E0>.patch
+E        +      and   '/api/auth/me' = <accounts.tests.test_auth.TestProfile object at 0x0000028337D3B920>.ME
+
+accounts\tests\test_auth.py:92: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/me
+______________________ TestProfile.test_change_password _______________________
+
+self = <accounts.tests.test_auth.TestProfile object at 0x0000028337D3B500>
+user_client = <rest_framework.test.APIClient object at 0x0000028339138EF0>
+user = <User: user@example.com>
+api_client = <rest_framework.test.APIClient object at 0x0000028339138980>
+
+    def test_change_password(self, user_client, user, api_client):
+        res = user_client.post(self.PASSWORD, {"current_password": "Passw0rd!", "new_password": "BrandNew123"}, format="json")
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:96: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/change-password
+______________ TestProfile.test_wrong_current_password_rejected _______________
+
+self = <accounts.tests.test_auth.TestProfile object at 0x0000028337D3B170>
+user_client = <rest_framework.test.APIClient object at 0x000002833913B110>
+user = <User: user@example.com>
+
+    def test_wrong_current_password_rejected(self, user_client, user):
+        res = user_client.post(self.PASSWORD, {"current_password": "nope", "new_password": "BrandNew123"}, format="json")
+>       assert res.status_code == 400 and "incorrect" in res.data["error"]
+E       assert (404 == 400)
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:104: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/change-password
+________________ TestProfile.test_short_new_password_rejected _________________
+
+self = <accounts.tests.test_auth.TestProfile object at 0x0000028337D3AF90>
+user_client = <rest_framework.test.APIClient object at 0x00000283391AB290>
+
+    def test_short_new_password_rejected(self, user_client):
+        res = user_client.post(self.PASSWORD, {"current_password": "Passw0rd!", "new_password": "short"}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+accounts\tests\test_auth.py:110: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/change-password
+_______________ TestProfile.test_change_password_requires_auth ________________
+
+self = <accounts.tests.test_auth.TestProfile object at 0x0000028337D39EE0>
+api_client = <rest_framework.test.APIClient object at 0x00000283391A9B20>
+
+    def test_change_password_requires_auth(self, api_client):
+>       assert api_client.post(self.PASSWORD, {}, format="json").status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/auth/change-password', {}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x00000283391A9B20>.post
+E        +      and   '/api/auth/change-password' = <accounts.tests.test_auth.TestProfile object at 0x0000028337D39EE0>.PASSWORD
+
+accounts\tests\test_auth.py:113: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/auth/change-password
+________ TestBookTickets.test_success_reduces_seats_and_stores_booking ________
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7CF50>
+user_client = <rest_framework.test.APIClient object at 0x00000283391AB770>
+user = <User: user@example.com>, event = <Event: EVT-1 - Event 1>
+
+    def test_success_reduces_seats_and_stores_booking(self, user_client, user, event):
+        res = user_client.post(book_url(event), {"tickets": 3}, format="json")
+>       assert res.status_code == 201
+E       assert 404 == 201
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:19: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+___________ TestBookTickets.test_total_price_is_price_times_tickets ___________
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D3AC00>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FAAC90>
+event = <Event: EVT-1 - Event 1>
+
+    def test_total_price_is_price_times_tickets(self, user_client, event):
+        res = user_client.post(book_url(event), {"tickets": 3}, format="json")
+>       assert Decimal(res.data["booking"]["total_price"]) == Decimal("300.00")
+                       ^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+bookings\tests\test_booking_api.py:29: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ TestBookTickets.test_invalid_ticket_counts_rejected_and_seats_unchanged[0] __
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7D370>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FAB9B0>
+event = <Event: EVT-1 - Event 1>, bad = 0
+
+    @pytest.mark.parametrize("bad", [0, -1, 1.5, "2", "abc", None, True, [1]])
+    def test_invalid_ticket_counts_rejected_and_seats_unchanged(self, user_client, event, bad):
+        res = user_client.post(book_url(event), {"tickets": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ TestBookTickets.test_invalid_ticket_counts_rejected_and_seats_unchanged[-1] _
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7D430>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F92C30>
+event = <Event: EVT-1 - Event 1>, bad = -1
+
+    @pytest.mark.parametrize("bad", [0, -1, 1.5, "2", "abc", None, True, [1]])
+    def test_invalid_ticket_counts_rejected_and_seats_unchanged(self, user_client, event, bad):
+        res = user_client.post(book_url(event), {"tickets": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ TestBookTickets.test_invalid_ticket_counts_rejected_and_seats_unchanged[1.5] _
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7D4F0>
+user_client = <rest_framework.test.APIClient object at 0x00000283391AB560>
+event = <Event: EVT-1 - Event 1>, bad = 1.5
+
+    @pytest.mark.parametrize("bad", [0, -1, 1.5, "2", "abc", None, True, [1]])
+    def test_invalid_ticket_counts_rejected_and_seats_unchanged(self, user_client, event, bad):
+        res = user_client.post(book_url(event), {"tickets": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ TestBookTickets.test_invalid_ticket_counts_rejected_and_seats_unchanged[2] __
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7D5B0>
+user_client = <rest_framework.test.APIClient object at 0x00000283391AAF00>
+event = <Event: EVT-1 - Event 1>, bad = '2'
+
+    @pytest.mark.parametrize("bad", [0, -1, 1.5, "2", "abc", None, True, [1]])
+    def test_invalid_ticket_counts_rejected_and_seats_unchanged(self, user_client, event, bad):
+        res = user_client.post(book_url(event), {"tickets": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ TestBookTickets.test_invalid_ticket_counts_rejected_and_seats_unchanged[abc] _
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7D670>
+user_client = <rest_framework.test.APIClient object at 0x000002833913B020>
+event = <Event: EVT-1 - Event 1>, bad = 'abc'
+
+    @pytest.mark.parametrize("bad", [0, -1, 1.5, "2", "abc", None, True, [1]])
+    def test_invalid_ticket_counts_rejected_and_seats_unchanged(self, user_client, event, bad):
+        res = user_client.post(book_url(event), {"tickets": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ TestBookTickets.test_invalid_ticket_counts_rejected_and_seats_unchanged[None] _
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7D730>
+user_client = <rest_framework.test.APIClient object at 0x0000028339138F80>
+event = <Event: EVT-1 - Event 1>, bad = None
+
+    @pytest.mark.parametrize("bad", [0, -1, 1.5, "2", "abc", None, True, [1]])
+    def test_invalid_ticket_counts_rejected_and_seats_unchanged(self, user_client, event, bad):
+        res = user_client.post(book_url(event), {"tickets": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ TestBookTickets.test_invalid_ticket_counts_rejected_and_seats_unchanged[True] _
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7D7F0>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F65670>
+event = <Event: EVT-1 - Event 1>, bad = True
+
+    @pytest.mark.parametrize("bad", [0, -1, 1.5, "2", "abc", None, True, [1]])
+    def test_invalid_ticket_counts_rejected_and_seats_unchanged(self, user_client, event, bad):
+        res = user_client.post(book_url(event), {"tickets": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_ TestBookTickets.test_invalid_ticket_counts_rejected_and_seats_unchanged[bad7] _
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7D8B0>
+user_client = <rest_framework.test.APIClient object at 0x000002833920E750>
+event = <Event: EVT-1 - Event 1>, bad = [1]
+
+    @pytest.mark.parametrize("bad", [0, -1, 1.5, "2", "abc", None, True, [1]])
+    def test_invalid_ticket_counts_rejected_and_seats_unchanged(self, user_client, event, bad):
+        res = user_client.post(book_url(event), {"tickets": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+_____________ TestBookTickets.test_missing_tickets_field_rejected _____________
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7DB20>
+user_client = <rest_framework.test.APIClient object at 0x000002833920EDE0>
+event = <Event: EVT-1 - Event 1>
+
+    def test_missing_tickets_field_rejected(self, user_client, event):
+>       assert user_client.post(book_url(event), {}, format="json").status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events/1/book', {}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x000002833920EDE0>.post
+E        +      and   '/api/events/1/book' = book_url(<Event: EVT-1 - Event 1>)
+
+bookings\tests\test_booking_api.py:41: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+____ TestBookTickets.test_more_than_available_rejected_and_seats_unchanged ____
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7DDC0>
+user_client = <rest_framework.test.APIClient object at 0x00000283391DF020>
+event = <Event: EVT-1 - Event 1>
+
+    def test_more_than_available_rejected_and_seats_unchanged(self, user_client, event):
+        res = user_client.post(book_url(event), {"tickets": 11}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:45: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+__________ TestBookTickets.test_can_book_exactly_all_remaining_seats __________
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7E060>
+user_client = <rest_framework.test.APIClient object at 0x00000283391DE270>
+event = <Event: EVT-1 - Event 1>
+
+    def test_can_book_exactly_all_remaining_seats(self, user_client, event):
+>       assert user_client.post(book_url(event), {"tickets": 10}, format="json").status_code == 201
+E       assert 404 == 201
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events/1/book', {'tickets': 10}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x00000283391DE270>.post
+E        +      and   '/api/events/1/book' = book_url(<Event: EVT-1 - Event 1>)
+
+bookings\tests\test_booking_api.py:51: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+________________ TestBookTickets.test_sold_out_event_rejected _________________
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7E300>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F67DA0>
+make_event = <function make_event.<locals>._make at 0x00000283391B0900>
+
+    def test_sold_out_event_rejected(self, user_client, make_event):
+        sold_out = make_event(seats=0)
+>       assert user_client.post(book_url(sold_out), {"tickets": 1}, format="json").status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events/1/book', {'tickets': 1}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x0000028338F67DA0>.post
+E        +      and   '/api/events/1/book' = book_url(<Event: EVT-1 - Event 1>)
+
+bookings\tests\test_booking_api.py:57: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+____________ TestBookTickets.test_last_seat_cannot_be_booked_twice ____________
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D3B3B0>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F67B30>
+other_client = <rest_framework.test.APIClient object at 0x0000028338F67980>
+make_event = <function make_event.<locals>._make at 0x0000028338F7FE20>
+
+    def test_last_seat_cannot_be_booked_twice(self, user_client, other_client, make_event):
+        ev = make_event(seats=1)
+>       assert user_client.post(book_url(ev), {"tickets": 1}, format="json").status_code == 201
+E       assert 404 == 201
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events/1/book', {'tickets': 1}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x0000028338F67B30>.post
+E        +      and   '/api/events/1/book' = book_url(<Event: EVT-1 - Event 1>)
+
+bookings\tests\test_booking_api.py:61: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+______________ TestBookTickets.test_past_event_cannot_be_booked _______________
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7E5A0>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F1DAF0>
+make_event = <function make_event.<locals>._make at 0x0000028338F305E0>
+
+    def test_past_event_cannot_be_booked(self, user_client, make_event):
+        past = make_event(days=-1)
+        res = user_client.post(book_url(past), {"tickets": 1}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:70: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+________________ TestBookTickets.test_requires_authentication _________________
+
+self = <bookings.tests.test_booking_api.TestBookTickets object at 0x0000028337D7DCD0>
+api_client = <rest_framework.test.APIClient object at 0x0000028338EDDC40>
+event = <Event: EVT-1 - Event 1>
+
+    def test_requires_authentication(self, api_client, event):
+>       assert api_client.post(book_url(event), {"tickets": 1}, format="json").status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events/1/book', {'tickets': 1}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x0000028338EDDC40>.post
+E        +      and   '/api/events/1/book' = book_url(<Event: EVT-1 - Event 1>)
+
+bookings\tests\test_booking_api.py:77: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+__________ TestMyBookings.test_returns_only_my_bookings_newest_first __________
+
+self = <bookings.tests.test_booking_api.TestMyBookings object at 0x0000028337D7DAF0>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F4C200>
+other_client = <rest_framework.test.APIClient object at 0x000002833913A420>
+event = <Event: EVT-1 - Event 1>
+
+    def test_returns_only_my_bookings_newest_first(self, user_client, other_client, event):
+        user_client.post(book_url(event), {"tickets": 1}, format="json")
+        user_client.post(book_url(event), {"tickets": 2}, format="json")
+        other_client.post(book_url(event), {"tickets": 4}, format="json")
+        res = user_client.get("/api/bookings/me")
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+bookings\tests\test_booking_api.py:86: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+WARNING  django.request:log.py:293 Not Found: /api/bookings/me
+_____________________ TestMyBookings.test_can_cancel_flag _____________________
+
+self = <bookings.tests.test_booking_api.TestMyBookings object at 0x0000028337D7E900>
+user_client = <rest_framework.test.APIClient object at 0x000002833913B110>
+event = <Event: EVT-1 - Event 1>
+
+    def test_can_cancel_flag(self, user_client, event):
+        user_client.post(book_url(event), {"tickets": 1}, format="json")
+>       assert user_client.get("/api/bookings/me").data[0]["can_cancel"] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+bookings\tests\test_booking_api.py:92: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+WARNING  django.request:log.py:293 Not Found: /api/bookings/me
+_________________ TestMyBookings.test_requires_authentication _________________
+
+self = <bookings.tests.test_booking_api.TestMyBookings object at 0x0000028337D7EBA0>
+api_client = <rest_framework.test.APIClient object at 0x00000283391AB710>
+
+    def test_requires_authentication(self, api_client):
+>       assert api_client.get("/api/bookings/me").status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = get('/api/bookings/me')
+E        +      where get = <rest_framework.test.APIClient object at 0x00000283391AB710>.get
+
+bookings\tests\test_booking_api.py:95: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/bookings/me
+__ TestPriceSnapshot.test_later_price_change_does_not_alter_existing_booking __
+
+self = <bookings.tests.test_booking_api.TestPriceSnapshot object at 0x0000028337D7D9D0>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F64950>
+admin_client = <rest_framework.test.APIClient object at 0x0000028338F67890>
+event = <Event: EVT-1 - Event 1>
+
+    def test_later_price_change_does_not_alter_existing_booking(self, user_client, admin_client, event):
+        user_client.post(book_url(event), {"tickets": 2}, format="json")
+        admin_client.patch(f"/api/events/{event.id}", {"price": "999.00"}, format="json")
+>       assert Decimal(user_client.get("/api/bookings/me").data[0]["total_price"]) == Decimal("200.00")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+bookings\tests\test_booking_api.py:152: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/book
+WARNING  django.request:log.py:293 Not Found: /api/events/1
+WARNING  django.request:log.py:293 Not Found: /api/bookings/me
+____________________ TestCreateEvent.test_admin_can_create ____________________
+
+self = <events.tests.test_events.TestCreateEvent object at 0x0000028338DEA8D0>
+admin_client = <rest_framework.test.APIClient object at 0x0000028338FC8CB0>
+
+    def test_admin_can_create(self, admin_client):
+        res = admin_client.post(LIST, event_payload(), format="json")
+>       assert res.status_code == 201
+E       assert 404 == 201
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:27: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+_________________ TestCreateEvent.test_normal_user_forbidden __________________
+
+self = <events.tests.test_events.TestCreateEvent object at 0x0000028338E206B0>
+user_client = <rest_framework.test.APIClient object at 0x0000028339138890>
+
+    def test_normal_user_forbidden(self, user_client):
+>       assert user_client.post(LIST, event_payload(), format="json").status_code == 403
+E       assert 404 == 403
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events', {'code': 'NEW-1', 'name': 'New Event', 'venue': 'Arena', 'category': 'sports', ...}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x0000028339138890>.post
+E        +      and   {'code': 'NEW-1', 'name': 'New Event', 'venue': 'Arena', 'category': 'sports', ...} = event_payload()
+
+events\tests\test_events.py:31: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+_________________ TestCreateEvent.test_anonymous_unauthorized _________________
+
+self = <events.tests.test_events.TestCreateEvent object at 0x0000028338E20B60>
+api_client = <rest_framework.test.APIClient object at 0x0000028338F1FF80>
+
+    def test_anonymous_unauthorized(self, api_client):
+>       assert api_client.post(LIST, event_payload(), format="json").status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events', {'code': 'NEW-1', 'name': 'New Event', 'venue': 'Arena', 'category': 'sports', ...}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x0000028338F1FF80>.post
+E        +      and   {'code': 'NEW-1', 'name': 'New Event', 'venue': 'Arena', 'category': 'sports', ...} = event_payload()
+
+events\tests\test_events.py:34: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+________ TestCreateEvent.test_duplicate_code_rejected_with_clear_error ________
+
+self = <events.tests.test_events.TestCreateEvent object at 0x0000028338E20E00>
+admin_client = <rest_framework.test.APIClient object at 0x00000283391DF320>
+make_event = <function make_event.<locals>._make at 0x0000028338F7EDE0>
+
+    def test_duplicate_code_rejected_with_clear_error(self, admin_client, make_event):
+        make_event(code="DUP-1")
+        res = admin_client.post(LIST, event_payload(code="DUP-1"), format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:39: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+________________ TestCreateEvent.test_negative_price_rejected _________________
+
+self = <events.tests.test_events.TestCreateEvent object at 0x0000028338E210D0>
+admin_client = <rest_framework.test.APIClient object at 0x00000283391DED50>
+
+    def test_negative_price_rejected(self, admin_client):
+>       assert admin_client.post(LIST, event_payload(price="-5"), format="json").status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events', {'code': 'NEW-1', 'name': 'New Event', 'venue': 'Arena', 'category': 'sports', ...}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x00000283391DED50>.post
+E        +      and   {'code': 'NEW-1', 'name': 'New Event', 'venue': 'Arena', 'category': 'sports', ...} = event_payload(price='-5')
+
+events\tests\test_events.py:44: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+________________ TestCreateEvent.test_missing_fields_rejected _________________
+
+self = <events.tests.test_events.TestCreateEvent object at 0x0000028338E213A0>
+admin_client = <rest_framework.test.APIClient object at 0x000002833920E720>
+
+    def test_missing_fields_rejected(self, admin_client):
+>       assert admin_client.post(LIST, {"code": "X"}, format="json").status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events', {'code': 'X'}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x000002833920E720>.post
+
+events\tests\test_events.py:47: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+_________________ TestListEvents.test_requires_authentication _________________
+
+self = <events.tests.test_events.TestListEvents object at 0x0000028338E216D0>
+api_client = <rest_framework.test.APIClient object at 0x00000283391DE360>
+
+    def test_requires_authentication(self, api_client):
+>       assert api_client.get(LIST).status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = get('/api/events')
+E        +      where get = <rest_framework.test.APIClient object at 0x00000283391DE360>.get
+
+events\tests\test_events.py:52: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+_____________ TestListEvents.test_only_upcoming_events_are_listed _____________
+
+self = <events.tests.test_events.TestListEvents object at 0x0000028338E21970>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F1E9F0>
+make_event = <function make_event.<locals>._make at 0x0000028338F316C0>
+
+    def test_only_upcoming_events_are_listed(self, user_client, make_event):
+        future = make_event(code="FUT")
+        make_event(code="PAST", days=-2)
+>       codes = [e["code"] for e in user_client.get(LIST).data]
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+events\tests\test_events.py:57: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+_____________________ TestListEvents.test_sorted_by_date ______________________
+
+self = <events.tests.test_events.TestListEvents object at 0x0000028338E21C10>
+user_client = <rest_framework.test.APIClient object at 0x000002833913B260>
+make_event = <function make_event.<locals>._make at 0x00000283391B34C0>
+
+    def test_sorted_by_date(self, user_client, make_event):
+        make_event(code="LATE", days=20)
+        make_event(code="SOON", days=2)
+>       assert [e["code"] for e in user_client.get(LIST).data] == ["SOON", "LATE"]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+events\tests\test_events.py:63: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+__________________ TestListEvents.test_flags_sold_out_event ___________________
+
+self = <events.tests.test_events.TestListEvents object at 0x0000028338DEA630>
+user_client = <rest_framework.test.APIClient object at 0x0000028338DB60F0>
+make_event = <function make_event.<locals>._make at 0x00000283391B1760>
+
+    def test_flags_sold_out_event(self, user_client, make_event):
+        make_event(code="FULL", seats=0)
+>       assert user_client.get(LIST).data[0]["is_sold_out"] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+events\tests\test_events.py:67: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events
+________________ TestListEvents.test_get_single_event_and_404 _________________
+
+self = <events.tests.test_events.TestListEvents object at 0x0000028338DEAA50>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FC9F40>
+event = <Event: EVT-1 - Event 1>
+
+    def test_get_single_event_and_404(self, user_client, event):
+>       assert user_client.get(f"{LIST}/{event.id}").data["code"] == event.code
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HttpResponseNotFound' object has no attribute 'data'
+
+events\tests\test_events.py:70: AttributeError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1
+_________________ TestUpdateDeleteEvent.test_admin_can_update _________________
+
+self = <events.tests.test_events.TestUpdateDeleteEvent object at 0x0000028338E218B0>
+admin_client = <rest_framework.test.APIClient object at 0x00000283391AAB10>
+event = <Event: EVT-1 - Event 1>
+
+    def test_admin_can_update(self, admin_client, event):
+        res = admin_client.put(f"{LIST}/{event.id}", event_payload(code=event.code, name="Renamed"), format="json")
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:77: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1
+________ TestUpdateDeleteEvent.test_update_keeping_own_code_is_allowed ________
+
+self = <events.tests.test_events.TestUpdateDeleteEvent object at 0x0000028338E21550>
+admin_client = <rest_framework.test.APIClient object at 0x0000028338F4DEB0>
+event = <Event: EVT-1 - Event 1>
+
+    def test_update_keeping_own_code_is_allowed(self, admin_client, event):
+        res = admin_client.put(f"{LIST}/{event.id}", event_payload(code=event.code), format="json")
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:83: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1
+____ TestUpdateDeleteEvent.test_update_to_another_events_code_is_rejected _____
+
+self = <events.tests.test_events.TestUpdateDeleteEvent object at 0x0000028338E211C0>
+admin_client = <rest_framework.test.APIClient object at 0x000002833920C440>
+event = <Event: EVT-1 - Event 1>
+make_event = <function make_event.<locals>._make at 0x00000283391167A0>
+
+    def test_update_to_another_events_code_is_rejected(self, admin_client, event, make_event):
+        other = make_event(code="TAKEN")
+        res = admin_client.put(f"{LIST}/{event.id}", event_payload(code=other.code), format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:88: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1
+__________________ TestUpdateDeleteEvent.test_partial_update __________________
+
+self = <events.tests.test_events.TestUpdateDeleteEvent object at 0x0000028338E20CE0>
+admin_client = <rest_framework.test.APIClient object at 0x000002833920EB40>
+event = <Event: EVT-1 - Event 1>
+
+    def test_partial_update(self, admin_client, event):
+        res = admin_client.patch(f"{LIST}/{event.id}", {"venue": "New Venue"}, format="json")
+>       assert res.status_code == 200 and res.data["venue"] == "New Venue"
+E       assert (404 == 200)
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:93: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1
+___________ TestUpdateDeleteEvent.test_user_cannot_update_or_delete ___________
+
+self = <events.tests.test_events.TestUpdateDeleteEvent object at 0x0000028338E20B00>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F92C60>
+event = <Event: EVT-1 - Event 1>
+
+    def test_user_cannot_update_or_delete(self, user_client, event):
+>       assert user_client.put(f"{LIST}/{event.id}", event_payload(), format="json").status_code == 403
+E       assert 404 == 403
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = put('/api/events/1', {'code': 'NEW-1', 'name': 'New Event', 'venue': 'Arena', 'category': 'sports', ...}, format='json')
+E        +      where put = <rest_framework.test.APIClient object at 0x0000028338F92C60>.put
+E        +      and   {'code': 'NEW-1', 'name': 'New Event', 'venue': 'Arena', 'category': 'sports', ...} = event_payload()
+
+events\tests\test_events.py:96: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1
+_________________ TestUpdateDeleteEvent.test_admin_can_delete _________________
+
+self = <events.tests.test_events.TestUpdateDeleteEvent object at 0x0000028338E22360>
+admin_client = <rest_framework.test.APIClient object at 0x0000028338FAADE0>
+event = <Event: EVT-1 - Event 1>
+
+    def test_admin_can_delete(self, admin_client, event):
+>       assert admin_client.delete(f"{LIST}/{event.id}").status_code == 204
+E       assert 404 == 204
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = delete('/api/events/1')
+E        +      where delete = <rest_framework.test.APIClient object at 0x0000028338FAADE0>.delete
+
+events\tests\test_events.py:103: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1
+_____________________ TestAddSeats.test_admin_adds_seats ______________________
+
+self = <events.tests.test_events.TestAddSeats object at 0x0000028338DEA840>
+admin_client = <rest_framework.test.APIClient object at 0x000002833920F740>
+event = <Event: EVT-1 - Event 1>
+
+    def test_admin_adds_seats(self, admin_client, event):
+        res = admin_client.post(self.url(event), {"seats": 50}, format="json")
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:116: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/add-seats
+______________ TestAddSeats.test_invalid_seat_counts_rejected[0] ______________
+
+self = <events.tests.test_events.TestAddSeats object at 0x0000028338E22300>
+admin_client = <rest_framework.test.APIClient object at 0x000002833920FF20>
+event = <Event: EVT-1 - Event 1>, bad = 0
+
+    @pytest.mark.parametrize("bad", [0, -5, 1.5, "10", None, True])
+    def test_invalid_seat_counts_rejected(self, admin_client, event, bad):
+        res = admin_client.post(self.url(event), {"seats": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:123: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/add-seats
+_____________ TestAddSeats.test_invalid_seat_counts_rejected[-5] ______________
+
+self = <events.tests.test_events.TestAddSeats object at 0x0000028338E20A70>
+admin_client = <rest_framework.test.APIClient object at 0x0000028338EDE990>
+event = <Event: EVT-1 - Event 1>, bad = -5
+
+    @pytest.mark.parametrize("bad", [0, -5, 1.5, "10", None, True])
+    def test_invalid_seat_counts_rejected(self, admin_client, event, bad):
+        res = admin_client.post(self.url(event), {"seats": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:123: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/add-seats
+_____________ TestAddSeats.test_invalid_seat_counts_rejected[1.5] _____________
+
+self = <events.tests.test_events.TestAddSeats object at 0x0000028338E209E0>
+admin_client = <rest_framework.test.APIClient object at 0x0000028338D8F050>
+event = <Event: EVT-1 - Event 1>, bad = 1.5
+
+    @pytest.mark.parametrize("bad", [0, -5, 1.5, "10", None, True])
+    def test_invalid_seat_counts_rejected(self, admin_client, event, bad):
+        res = admin_client.post(self.url(event), {"seats": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:123: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/add-seats
+_____________ TestAddSeats.test_invalid_seat_counts_rejected[10] ______________
+
+self = <events.tests.test_events.TestAddSeats object at 0x0000028338E20EF0>
+admin_client = <rest_framework.test.APIClient object at 0x0000028338FCBB90>
+event = <Event: EVT-1 - Event 1>, bad = '10'
+
+    @pytest.mark.parametrize("bad", [0, -5, 1.5, "10", None, True])
+    def test_invalid_seat_counts_rejected(self, admin_client, event, bad):
+        res = admin_client.post(self.url(event), {"seats": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:123: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/add-seats
+____________ TestAddSeats.test_invalid_seat_counts_rejected[None] _____________
+
+self = <events.tests.test_events.TestAddSeats object at 0x0000028338E20E30>
+admin_client = <rest_framework.test.APIClient object at 0x0000028338FF0DD0>
+event = <Event: EVT-1 - Event 1>, bad = None
+
+    @pytest.mark.parametrize("bad", [0, -5, 1.5, "10", None, True])
+    def test_invalid_seat_counts_rejected(self, admin_client, event, bad):
+        res = admin_client.post(self.url(event), {"seats": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:123: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/add-seats
+____________ TestAddSeats.test_invalid_seat_counts_rejected[True] _____________
+
+self = <events.tests.test_events.TestAddSeats object at 0x0000028338E20F20>
+admin_client = <rest_framework.test.APIClient object at 0x0000028338EA9490>
+event = <Event: EVT-1 - Event 1>, bad = True
+
+    @pytest.mark.parametrize("bad", [0, -5, 1.5, "10", None, True])
+    def test_invalid_seat_counts_rejected(self, admin_client, event, bad):
+        res = admin_client.post(self.url(event), {"seats": bad}, format="json")
+>       assert res.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:123: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/add-seats
+______________________ TestAddSeats.test_user_forbidden _______________________
+
+self = <events.tests.test_events.TestAddSeats object at 0x0000028338E21610>
+user_client = <rest_framework.test.APIClient object at 0x00000283391DFC20>
+event = <Event: EVT-1 - Event 1>
+
+    def test_user_forbidden(self, user_client, event):
+>       assert user_client.post(self.url(event), {"seats": 5}, format="json").status_code == 403
+E       assert 404 == 403
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = post('/api/events/1/add-seats', {'seats': 5}, format='json')
+E        +      where post = <rest_framework.test.APIClient object at 0x00000283391DFC20>.post
+E        +      and   '/api/events/1/add-seats' = url(<Event: EVT-1 - Event 1>)
+E        +        where url = <events.tests.test_events.TestAddSeats object at 0x0000028338E21610>.url
+
+events\tests\test_events.py:128: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/1/add-seats
+_______________ TestSearch.test_no_filters_returns_all_upcoming _______________
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E22B70>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FAB9B0>
+
+    def test_no_filters_returns_all_upcoming(self, user_client):
+>       assert self.codes(user_client) == ["A", "B", "C"]
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+events\tests\test_events.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E22B70>
+client = <rest_framework.test.APIClient object at 0x0000028338FAB9B0>
+params = {}
+
+    def codes(self, client, **params):
+        res = client.get(self.SEARCH, params)
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:146: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/search
+______________ TestSearch.test_by_name_partial_case_insensitive _______________
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E22E10>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FA80E0>
+
+    def test_by_name_partial_case_insensitive(self, user_client):
+>       assert self.codes(user_client, name="rock") == ["A"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+events\tests\test_events.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E22E10>
+client = <rest_framework.test.APIClient object at 0x0000028338FA80E0>
+params = {'name': 'rock'}
+
+    def codes(self, client, **params):
+        res = client.get(self.SEARCH, params)
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:146: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/search
+__________________________ TestSearch.test_by_venue ___________________________
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E230B0>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FA9700>
+
+    def test_by_venue(self, user_client):
+>       assert self.codes(user_client, venue="hyderabad") == ["A", "C"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+events\tests\test_events.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E230B0>
+client = <rest_framework.test.APIClient object at 0x0000028338FA9700>
+params = {'venue': 'hyderabad'}
+
+    def codes(self, client, **params):
+        res = client.get(self.SEARCH, params)
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:146: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/search
+_________________________ TestSearch.test_by_category _________________________
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E23350>
+user_client = <rest_framework.test.APIClient object at 0x000002833903ABD0>
+
+    def test_by_category(self, user_client):
+>       assert self.codes(user_client, category="Sports") == ["C"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+events\tests\test_events.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E23350>
+client = <rest_framework.test.APIClient object at 0x000002833903ABD0>
+params = {'category': 'Sports'}
+
+    def codes(self, client, **params):
+        res = client.get(self.SEARCH, params)
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:146: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/search
+_______________________ TestSearch.test_by_price_range ________________________
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E23590>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F93440>
+
+    def test_by_price_range(self, user_client):
+>       assert self.codes(user_client, min_price=600, max_price=2000) == ["B", "C"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+events\tests\test_events.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E23590>
+client = <rest_framework.test.APIClient object at 0x0000028338F93440>
+params = {'min_price': 600, 'max_price': 2000}
+
+    def codes(self, client, **params):
+        res = client.get(self.SEARCH, params)
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:146: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/search
+________________________ TestSearch.test_by_date_range ________________________
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E23320>
+user_client = <rest_framework.test.APIClient object at 0x00000283391DFC20>
+
+    def test_by_date_range(self, user_client):
+        start = (timezone.now() + timedelta(days=8)).date().isoformat()
+        end = (timezone.now() + timedelta(days=12)).date().isoformat()
+>       assert self.codes(user_client, date_from=start, date_to=end) == ["B"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+events\tests\test_events.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E23320>
+client = <rest_framework.test.APIClient object at 0x00000283391DFC20>
+params = {'date_from': '2026-12-21', 'date_to': '2026-12-25'}
+
+    def codes(self, client, **params):
+        res = client.get(self.SEARCH, params)
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:146: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/search
+______________________ TestSearch.test_combined_filters _______________________
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E22CF0>
+user_client = <rest_framework.test.APIClient object at 0x0000028338F1E990>
+
+    def test_combined_filters(self, user_client):
+>       assert self.codes(user_client, venue="hyderabad", max_price=600) == ["A"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+events\tests\test_events.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E22CF0>
+client = <rest_framework.test.APIClient object at 0x0000028338F1E990>
+params = {'venue': 'hyderabad', 'max_price': 600}
+
+    def codes(self, client, **params):
+        res = client.get(self.SEARCH, params)
+>       assert res.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+
+events\tests\test_events.py:146: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/search
+_____________________ TestSearch.test_invalid_date_is_400 _____________________
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E22B40>
+user_client = <rest_framework.test.APIClient object at 0x0000028338FCB4D0>
+
+    def test_invalid_date_is_400(self, user_client):
+>       assert user_client.get(self.SEARCH, {"date_from": "not-a-date"}).status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = get('/api/events/search', {'date_from': 'not-a-date'})
+E        +      where get = <rest_framework.test.APIClient object at 0x0000028338FCB4D0>.get
+E        +      and   '/api/events/search' = <events.tests.test_events.TestSearch object at 0x0000028338E22B40>.SEARCH
+
+events\tests\test_events.py:173: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/search
+________________________ TestSearch.test_requires_auth ________________________
+
+self = <events.tests.test_events.TestSearch object at 0x0000028338E214C0>
+api_client = <rest_framework.test.APIClient object at 0x0000028338F4DB50>
+
+    def test_requires_auth(self, api_client):
+>       assert api_client.get(self.SEARCH).status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <HttpResponseNotFound status_code=404, "text/html; charset=utf-8">.status_code
+E        +    where <HttpResponseNotFound status_code=404, "text/html; charset=utf-8"> = get('/api/events/search')
+E        +      where get = <rest_framework.test.APIClient object at 0x0000028338F4DB50>.get
+E        +      and   '/api/events/search' = <events.tests.test_events.TestSearch object at 0x0000028338E214C0>.SEARCH
+
+events\tests\test_events.py:176: AssertionError
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:293 Not Found: /api/events/search
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                      Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------
+accounts\__init__.py                          0      0   100%
+accounts\admin.py                             4      0   100%
+accounts\apps.py                              4      0   100%
+accounts\models.py                           13      0   100%
+accounts\permissions.py                       6      6     0%   1-11
+accounts\serializers.py                      33     33     0%   1-57
+accounts\urls.py                              3      3     0%   1-5
+accounts\views.py                            46     46     0%   1-71
+bookings\__init__.py                          0      0   100%
+bookings\admin.py                             3      0   100%
+bookings\apps.py                              4      0   100%
+bookings\models.py                           21      2    90%   25, 29
+bookings\serializers.py                      11     11     0%   1-16
+bookings\services.py                         41      7    83%   33, 35, 41, 57-58, 63, 65
+bookings\urls.py                              3      3     0%   1-5
+bookings\views.py                            20     20     0%   1-37
+common\__init__.py                            0      0   100%
+common\exceptions.py                         40     25    38%   19, 32-44, 48-65
+events\__init__.py                            0      0   100%
+events\admin.py                               3      0   100%
+events\apps.py                                4      0   100%
+events\filters.py                            13     13     0%   1-19
+events\management\__init__.py                 0      0   100%
+events\management\commands\__init__.py        0      0   100%
+events\management\commands\seed_demo.py      19      0   100%
+events\models.py                             20      1    95%   28
+events\serializers.py                        29     29     0%   1-43
+events\services.py                           14     14     0%   2-22
+events\urls.py                                4      4     0%   1-7
+events\views.py                              56     56     0%   1-84
+-----------------------------------------------------------------------
+TOTAL                                       414    273    34%
+=========================== short test summary info ===========================
+FAILED accounts/tests/test_auth.py::TestRegister::test_creates_user_and_hides_password
+FAILED accounts/tests/test_auth.py::TestRegister::test_password_is_hashed - a...
+FAILED accounts/tests/test_auth.py::TestRegister::test_duplicate_email_rejected_case_insensitively
+FAILED accounts/tests/test_auth.py::TestRegister::test_short_password_rejected
+FAILED accounts/tests/test_auth.py::TestRegister::test_invalid_email_rejected
+FAILED accounts/tests/test_auth.py::TestRegister::test_cannot_self_assign_admin_role
+FAILED accounts/tests/test_auth.py::TestLogin::test_valid_credentials_return_tokens
+FAILED accounts/tests/test_auth.py::TestLogin::test_wrong_password_is_401 - a...
+FAILED accounts/tests/test_auth.py::TestLogin::test_unknown_user_is_401 - ass...
+FAILED accounts/tests/test_auth.py::TestLogin::test_token_grants_access_to_protected_endpoint
+FAILED accounts/tests/test_auth.py::TestLogin::test_me_returns_current_user
+FAILED accounts/tests/test_auth.py::TestProfile::test_update_name - assert (4...
+FAILED accounts/tests/test_auth.py::TestProfile::test_blank_name_rejected - a...
+FAILED accounts/tests/test_auth.py::TestProfile::test_profile_requires_auth
+FAILED accounts/tests/test_auth.py::TestProfile::test_change_password - asser...
+FAILED accounts/tests/test_auth.py::TestProfile::test_wrong_current_password_rejected
+FAILED accounts/tests/test_auth.py::TestProfile::test_short_new_password_rejected
+FAILED accounts/tests/test_auth.py::TestProfile::test_change_password_requires_auth
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_success_reduces_seats_and_stores_booking
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_total_price_is_price_times_tickets
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_invalid_ticket_counts_rejected_and_seats_unchanged[0]
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_invalid_ticket_counts_rejected_and_seats_unchanged[-1]
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_invalid_ticket_counts_rejected_and_seats_unchanged[1.5]
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_invalid_ticket_counts_rejected_and_seats_unchanged[2]
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_invalid_ticket_counts_rejected_and_seats_unchanged[abc]
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_invalid_ticket_counts_rejected_and_seats_unchanged[None]
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_invalid_ticket_counts_rejected_and_seats_unchanged[True]
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_invalid_ticket_counts_rejected_and_seats_unchanged[bad7]
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_missing_tickets_field_rejected
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_more_than_available_rejected_and_seats_unchanged
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_can_book_exactly_all_remaining_seats
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_sold_out_event_rejected
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_last_seat_cannot_be_booked_twice
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_past_event_cannot_be_booked
+FAILED bookings/tests/test_booking_api.py::TestBookTickets::test_requires_authentication
+FAILED bookings/tests/test_booking_api.py::TestMyBookings::test_returns_only_my_bookings_newest_first
+FAILED bookings/tests/test_booking_api.py::TestMyBookings::test_can_cancel_flag
+FAILED bookings/tests/test_booking_api.py::TestMyBookings::test_requires_authentication
+FAILED bookings/tests/test_booking_api.py::TestPriceSnapshot::test_later_price_change_does_not_alter_existing_booking
+FAILED events/tests/test_events.py::TestCreateEvent::test_admin_can_create - ...
+FAILED events/tests/test_events.py::TestCreateEvent::test_normal_user_forbidden
+FAILED events/tests/test_events.py::TestCreateEvent::test_anonymous_unauthorized
+FAILED events/tests/test_events.py::TestCreateEvent::test_duplicate_code_rejected_with_clear_error
+FAILED events/tests/test_events.py::TestCreateEvent::test_negative_price_rejected
+FAILED events/tests/test_events.py::TestCreateEvent::test_missing_fields_rejected
+FAILED events/tests/test_events.py::TestListEvents::test_requires_authentication
+FAILED events/tests/test_events.py::TestListEvents::test_only_upcoming_events_are_listed
+FAILED events/tests/test_events.py::TestListEvents::test_sorted_by_date - Att...
+FAILED events/tests/test_events.py::TestListEvents::test_flags_sold_out_event
+FAILED events/tests/test_events.py::TestListEvents::test_get_single_event_and_404
+FAILED events/tests/test_events.py::TestUpdateDeleteEvent::test_admin_can_update
+FAILED events/tests/test_events.py::TestUpdateDeleteEvent::test_update_keeping_own_code_is_allowed
+FAILED events/tests/test_events.py::TestUpdateDeleteEvent::test_update_to_another_events_code_is_rejected
+FAILED events/tests/test_events.py::TestUpdateDeleteEvent::test_partial_update
+FAILED events/tests/test_events.py::TestUpdateDeleteEvent::test_user_cannot_update_or_delete
+FAILED events/tests/test_events.py::TestUpdateDeleteEvent::test_admin_can_delete
+FAILED events/tests/test_events.py::TestAddSeats::test_admin_adds_seats - ass...
+FAILED events/tests/test_events.py::TestAddSeats::test_invalid_seat_counts_rejected[0]
+FAILED events/tests/test_events.py::TestAddSeats::test_invalid_seat_counts_rejected[-5]
+FAILED events/tests/test_events.py::TestAddSeats::test_invalid_seat_counts_rejected[1.5]
+FAILED events/tests/test_events.py::TestAddSeats::test_invalid_seat_counts_rejected[10]
+FAILED events/tests/test_events.py::TestAddSeats::test_invalid_seat_counts_rejected[None]
+FAILED events/tests/test_events.py::TestAddSeats::test_invalid_seat_counts_rejected[True]
+FAILED events/tests/test_events.py::TestAddSeats::test_user_forbidden - asser...
+FAILED events/tests/test_events.py::TestSearch::test_no_filters_returns_all_upcoming
+FAILED events/tests/test_events.py::TestSearch::test_by_name_partial_case_insensitive
+FAILED events/tests/test_events.py::TestSearch::test_by_venue - assert 404 ==...
+FAILED events/tests/test_events.py::TestSearch::test_by_category - assert 404...
+FAILED events/tests/test_events.py::TestSearch::test_by_price_range - assert ...
+FAILED events/tests/test_events.py::TestSearch::test_by_date_range - assert 4...
+FAILED events/tests/test_events.py::TestSearch::test_combined_filters - asser...
+FAILED events/tests/test_events.py::TestSearch::test_invalid_date_is_400 - as...
+FAILED events/tests/test_events.py::TestSearch::test_requires_auth - assert 4...
+ERROR bookings/tests/test_booking_api.py::TestCancelBooking::test_owner_can_cancel_and_seats_are_returned
+ERROR bookings/tests/test_booking_api.py::TestCancelBooking::test_other_user_cannot_cancel
+ERROR bookings/tests/test_booking_api.py::TestCancelBooking::test_cannot_cancel_twice
+ERROR bookings/tests/test_booking_api.py::TestCancelBooking::test_cannot_cancel_after_event_started
+ERROR bookings/tests/test_booking_api.py::TestCancelBooking::test_requires_authentication
+ERROR bookings/tests/test_booking_api.py::TestCancelBooking::test_cancelled_booking_is_no_longer_cancellable_in_listing
+73 failed, 16 passed, 6 errors in 69.09s (0:01:09)
