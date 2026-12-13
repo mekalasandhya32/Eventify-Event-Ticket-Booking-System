@@ -1,3 +1,19 @@
-node_modules
-dist
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+db.sqlite3
+.coverage
+.pytest_cache/
+htmlcov/
 .env
+
+# Node
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
