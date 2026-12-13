@@ -1,0 +1,8 @@
+[run]
+omit =
+    */migrations/*
+    */tests/*
+    */tests.py
+    conftest.py
+    manage.py
+    config/wsgi.py
