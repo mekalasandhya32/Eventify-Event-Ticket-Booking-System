@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #11152b;
+  --color-paper: #f1f3fb;
+  --color-stub: #2447ff;
+  --color-stub-dark: #1a35c9;
+  --color-flare: #ff5d3a;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, rgb(124 58 237 / 0.10), transparent 60%),
+    radial-gradient(50rem 28rem at 100% 0%, rgb(36 71 255 / 0.10), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ---------- animations ---------- */
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.94) translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(6deg); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(255 93 58 / 0.5); } 100% { box-shadow: 0 0 0 12px rgb(255 93 58 / 0); } }
+
+.fade-up { animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pop-in { animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-in { animation: fade-in 0.25s ease both; }
+.slide-in { animation: slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.float { animation: float 7s ease-in-out infinite; }
+.pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
+.animated-gradient { background-size: 200% 200%; animation: gradient-shift 12s ease infinite; }
+.skeleton {
+  background: linear-gradient(90deg, #e4e8f5 25%, #f4f6fd 50%, #e4e8f5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* ---------- ticket shape ---------- */
+.ticket {
+  --notch: 11px;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at var(--stub-x, 74%) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub-x, 74%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at var(--stub-x, 74%) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub-x, 74%) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+@media (max-width: 639px) {
+  .ticket {
+    -webkit-mask: radial-gradient(circle var(--notch) at 0 var(--stub-y, 62%), #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% var(--stub-y, 62%), #0000 98%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle var(--notch) at 0 var(--stub-y, 62%), #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% var(--stub-y, 62%), #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+}
+
+button:not(:disabled) { transition: transform 0.15s ease, background-color 0.2s, color 0.2s, box-shadow 0.2s, filter 0.2s; }
+button:not(:disabled):active { transform: scale(0.96); }
+
+:focus-visible { outline: 2px solid var(--color-stub); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

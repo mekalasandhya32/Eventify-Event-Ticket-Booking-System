@@ -70,3 +70,44 @@ class TestLogin:
         assert user_client.get("/api/auth/me").data["email"] == "user@example.com"
 
 
+class TestProfile:
+    ME = "/api/auth/me"
+    PASSWORD = "/api/auth/change-password"
+
+    def test_update_name(self, user_client, user):
+        res = user_client.patch(self.ME, {"name": "New Name"}, format="json")
+        assert res.status_code == 200 and res.data["name"] == "New Name"
+        user.refresh_from_db()
+        assert user.first_name == "New Name"
+
+    def test_blank_name_rejected(self, user_client):
+        assert user_client.patch(self.ME, {"name": "  "}, format="json").status_code == 400
+
+    def test_email_and_role_cannot_be_changed_here(self, user_client, user):
+        user_client.patch(self.ME, {"name": "X", "email": "evil@example.com", "role": "admin"}, format="json")
+        user.refresh_from_db()
+        assert user.email == "user@example.com" and user.role == "user"
+
+    def test_profile_requires_auth(self, api_client):
+        assert api_client.patch(self.ME, {"name": "X"}, format="json").status_code == 401
+
+    def test_change_password(self, user_client, user, api_client):
+        res = user_client.post(self.PASSWORD, {"current_password": "Passw0rd!", "new_password": "BrandNew123"}, format="json")
+        assert res.status_code == 200
+        user.refresh_from_db()
+        assert user.check_password("BrandNew123")
+        login = api_client.post("/api/auth/login", {"email": "user@example.com", "password": "BrandNew123"}, format="json")
+        assert login.status_code == 200
+
+    def test_wrong_current_password_rejected(self, user_client, user):
+        res = user_client.post(self.PASSWORD, {"current_password": "nope", "new_password": "BrandNew123"}, format="json")
+        assert res.status_code == 400 and "incorrect" in res.data["error"]
+        user.refresh_from_db()
+        assert user.check_password("Passw0rd!")
+
+    def test_short_new_password_rejected(self, user_client):
+        res = user_client.post(self.PASSWORD, {"current_password": "Passw0rd!", "new_password": "short"}, format="json")
+        assert res.status_code == 400
+
+    def test_change_password_requires_auth(self, api_client):
+        assert api_client.post(self.PASSWORD, {}, format="json").status_code == 401
